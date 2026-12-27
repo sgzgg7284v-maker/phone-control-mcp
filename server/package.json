@@ -1,0 +1,17 @@
+{
+  "name": "phone-control-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Remote MCP server that queues Android phone control commands for DSH Go phone-agent.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "pair-code": "node tools/create-pair-code.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
