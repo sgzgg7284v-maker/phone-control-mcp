@@ -205,7 +205,10 @@ export class PgStore {
   async init() {
     const pg = await import('pg');
     const Pool = pg.Pool ?? pg.default.Pool;
-    this.pool = new Pool({ connectionString: this.connectionString, max: 10 });
+    const needsSsl = /sslmode=require/i.test(this.connectionString) || /supabase\.(co|com)/i.test(this.connectionString);
+    this.pool = needsSsl
+      ? new Pool({ connectionString: this.connectionString, max: 10, ssl: { rejectUnauthorized: false } })
+      : new Pool({ connectionString: this.connectionString, max: 10 });
     await this.pool.query(readFileSync(join(SQL_DIR, 'schema.pg.sql'), 'utf8'));
   }
 
